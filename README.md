@@ -2,6 +2,12 @@
 
 A runnable B.Tech Web Technology project built with Java 17+, Jakarta Servlets 6, JSP, JDBC, H2 and locally bundled Bootstrap 5. No Spring or Node backend is used in this project.
 
+## Opportunity search browser demo
+
+Run `python -m http.server 8000 --bind 127.0.0.1` from the repository root, then open [the search demo](http://127.0.0.1:8000/preview/). Search the three fictional roles from the development seed data by title or company.
+
+The complete portal needs one Tomcat instance, durable H2 storage, private resume storage and HTTPS. The Docker production configuration below mounts persistent database and resume volumes. [Vercel container deployments](https://vercel.com/kb/guide/does-vercel-support-docker-deployments)
+
 ## Features
 
 - Responsive student, recruiter and placement officer workspaces.

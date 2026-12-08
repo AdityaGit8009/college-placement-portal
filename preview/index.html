@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Launchpad Opportunity Search Demo</title>
+  <link rel="stylesheet" href="../src/main/webapp/assets/bootstrap.min.css">
+  <link rel="stylesheet" href="../src/main/webapp/assets/style.css">
+  <script defer src="opportunities.js"></script>
+</head>
+<body>
+  <main class="container py-5">
+    <div class="section-head">
+      <div>
+        <h1 class="page-title">Launchpad Opportunity Search Demo</h1>
+        <p class="text-secondary mb-0">Search fictional opportunities by job title or company.</p>
+      </div>
+    </div>
+    <form class="search-bar" id="searchForm" role="search">
+      <label class="visually-hidden" for="search">Search roles or companies</label>
+      <input id="search" class="form-control" name="q" type="search" maxlength="100" placeholder="Search a role or company">
+      <button class="btn btn-primary">Search</button>
+    </form>
+    <p id="searchStatus" class="text-secondary" role="status"></p>
+    <div id="jobResults" class="row g-3"></div>
+    <noscript>Enable JavaScript to search the example opportunities.</noscript>
+  </main>
+</body>
+</html>
