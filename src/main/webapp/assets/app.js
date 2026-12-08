@@ -19,15 +19,17 @@ let pending;
 form?.addEventListener('submit', async (e) => {
   e.preventDefault();
   pending?.abort();
-  pending = new AbortController();
+  const request = new AbortController();
+  pending = request;
   const status = document.getElementById('searchStatus');
   status.textContent = 'Finding opportunities…';
   const url = new URL(form.action || location.href);
   url.search = new URLSearchParams(new FormData(form));
   try {
-    const res = await fetch(url, { signal: pending.signal });
+    const res = await fetch(url, { signal: request.signal });
     if (!res.ok) throw Error('Search unavailable. Please try again.');
     const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+    if (request !== pending) return;
     const results = doc.getElementById('jobResults');
     if (!results) throw Error('Your session has expired. Refresh and sign in.');
     document
@@ -36,6 +38,10 @@ form?.addEventListener('submit', async (e) => {
     history.replaceState({}, '', url);
     status.textContent = 'Search updated.';
   } catch (error) {
-    if (error.name !== 'AbortError') status.textContent = error.message;
+    if (request === pending && error.name !== 'AbortError') {
+      status.textContent = error.message;
+    }
+  } finally {
+    if (request === pending) pending = undefined;
   }
 });
